@@ -1,26 +1,67 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --concrete-50:  #e4dfd4;
+  --concrete-100: #d8d3c8;
+  --concrete-200: #cac5b9;
+  --concrete-300: #b8b2a4;
+  --concrete-400: #a39c8d;
+  --concrete-500: #8a8276;
+  --concrete-700: #605a4f;
+
+  --mat:       #3a6b53;
+  --mat-light: #457b60;
+  --mat-600:   #315c47;
+  --mat-700:   #2a4f3d;
+  --mat-800:   #1f3d2e;
+  --mat-900:   #162c22;
+
+  --chalk:       #ffffff;
+  --chalk-cream: #eef2e6;
+  --chalk-mut:   #8fae93;
+
+  --grid-minor: rgba(255, 255, 255, 0.20);
+  --grid-major: rgba(255, 255, 255, 0.38);
+
+  --ink-concrete:     #2b2b26;
+  --ink-concrete-mut: #6b6456;
+  --ink-mat:          #eef2e6;
+  --ink-mat-mut:      #8fae93;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--concrete-200);
+  cursor: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+#__next, main {
+  height: 100%;
+}
+
+/* Overlay typography utilities */
+.font-display { font-family: var(--font-display), sans-serif; }
+.font-mono    { font-family: var(--font-mono), monospace; }
+
+/* Visible focus for overlay links (keyboard nav) */
+.overlay-focus:focus-visible {
+  outline: 1.5px solid var(--chalk-cream);
+  outline-offset: 3px;
+}
+
+/* Custom scrollbar in content overlay — dark green track */
+.overlay-scroll::-webkit-scrollbar       { width: 6px; }
+.overlay-scroll::-webkit-scrollbar-track { background: var(--mat-900); }
+.overlay-scroll::-webkit-scrollbar-thumb { background: var(--mat-600); border-radius: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
